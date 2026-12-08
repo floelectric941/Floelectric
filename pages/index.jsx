@@ -719,7 +719,16 @@ export default function Home() {
               FLO ELECTRIC<small>BRADENTON · SARASOTA · BEYOND</small>
             </span>
           </a>
-          <p>© {new Date().getFullYear()} Flo Electric LLC</p>
+          <p>© {new Date().getFullYear()} Flo Electric LLC</p><div style={{
+  display: "flex",
+  gap: "15px",
+  flexWrap: "wrap",
+  fontSize: "13px"
+}}>
+  <a href="/privacy-policy">Privacy Policy</a>
+  <a href="/terms">Terms &amp; Conditions</a>
+  <a href="/sms-consent">SMS Consent</a>
+</div>
           <a href="tel:9416661177">
             Let’s stay connected. <Icon name="arrow" />
           </a>
