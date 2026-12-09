@@ -5,11 +5,11 @@ export default async function handler(req, res) {
     });
   }
 
-  const { name, phone, email, service, message, website } =
-    req.body || {};
+  const { name, phone, email, service, message, website, _gotcha } =
+  req.body || {};
 
   // Reject basic automated spam
-  if (website) {
+ if (website || _gotcha) {
     return res.status(400).json({ error: "Invalid request" });
   }
 
