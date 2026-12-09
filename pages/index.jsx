@@ -226,11 +226,16 @@ export default function Home() {
     setSubmitting(true);
     setFormError("");
     try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
+     const response = await fetch(form.action, {
+  method: "POST",
+  body: JSON.stringify(
+    Object.fromEntries(new FormData(form))
+  ),
+  headers: {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  },
+});
       if (!response.ok) throw new Error("Submission failed");
     } catch {
       setFormError(
@@ -634,7 +639,7 @@ export default function Home() {
           </div>
           <form
             className="quote-form"
-            action="https://formspree.io/f/mkgqvokb"
+            action="/api/quote"
             method="POST"
             onSubmit={submitQuote}
             aria-busy={submitting}
@@ -701,7 +706,13 @@ export default function Home() {
                 {formError}
               </p>
             )}
-            <button className="button" type="submit" disabled={submitting}>
+           <input
+  type="text"
+  name="_gotcha"
+  style={{ display: "none" }}
+  tabIndex={-1}
+  autoComplete="off"
+/> <button className="button" type="submit" disabled={submitting}>
               {submitting ? "Sending your request…" : "Send my request"}{" "}
               <Icon name="arrow" />
             </button>
