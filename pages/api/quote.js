@@ -99,7 +99,8 @@ export default async function handler(req, res) {
     );
 
     if (!smsResponse.ok) {
-      console.error("Twilio SMS failed:", smsResponse.status);
+      const smsError = await smsResponse.json();
+console.error("Twilio SMS failed:", smsResponse.status, smsError.code);
     }
   } catch {
     console.error("SMS notification failed");
